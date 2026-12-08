@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { SOP_CATEGORIES } from "../data/sops.js";
 import { SopCard } from "./SopCard.jsx";
 
@@ -18,6 +19,27 @@ export function LibraryView({
   getProgress,
 }) {
   const count = sops.length;
+  const searchInputRef = useRef(null);
+  const trimmedQuery = query.trim();
+
+  let emptyHint = "Try a different search or choose another category.";
+
+  if (trimmedQuery) {
+    emptyHint =
+      category === "All"
+        ? `No matches for "${trimmedQuery}". Try a different search.`
+        : `No matches in ${category} for "${trimmedQuery}". Try a different search or choose another category.`;
+  }
+
+  function handleClearQuery() {
+    onClearQuery();
+    searchInputRef.current?.focus();
+  }
+
+  function handleClearFilters() {
+    onClearFilters();
+    searchInputRef.current?.focus();
+  }
 
   return (
     <div className="mx-auto w-full max-w-page px-5 sm:px-8 lg:px-10">
@@ -72,6 +94,7 @@ export function LibraryView({
           </label>
           <input
             id="sop-search"
+            ref={searchInputRef}
             type="search"
             placeholder="Search for a process, topic, or team..."
             value={query}
@@ -81,7 +104,7 @@ export function LibraryView({
           {query && (
             <button
               type="button"
-              onClick={onClearQuery}
+              onClick={handleClearQuery}
               aria-label="Clear search"
               className="flex size-11 shrink-0 items-center justify-center rounded-control text-muted transition-colors duration-150 ease-standard hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900"
             >
@@ -166,12 +189,10 @@ export function LibraryView({
             <h2 className="text-lg font-semibold text-ink">
               No SOPs match those filters.
             </h2>
-            <p className="mt-2 text-sm text-muted">
-              Try a different search or choose another category.
-            </p>
+            <p className="mt-2 text-sm text-muted">{emptyHint}</p>
             <button
               type="button"
-              onClick={onClearFilters}
+              onClick={handleClearFilters}
               className="mt-4 min-h-11 rounded-control px-4 text-sm font-semibold text-navy-900 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900"
             >
               Clear search and filters
