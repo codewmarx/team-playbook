@@ -6,6 +6,8 @@ Team Playbook is a searchable standard operating procedure (SOP) library for dis
 
 The application is a local-only prototype built over eight realistic mock SOPs. Product scope and acceptance criteria are defined in `SPEC.md`.
 
+**Live demo:** https://team-playbook-three.vercel.app/
+
 ## Features
 
 - A library of eight SOPs across four categories: Onboarding, Engineering, People & Culture, and Customer Support.
@@ -60,6 +62,8 @@ The application runs at `http://localhost:5173` by default.
 npm run build
 npm run preview
 ```
+
+`npm run build` creates the deployable `dist/` folder. `npm run preview` serves that build locally at `http://localhost:4173` for a final check before deploying.
 
 ### Lint
 
