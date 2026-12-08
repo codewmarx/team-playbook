@@ -54,8 +54,8 @@ All tokens live in one `@theme` block in `src/index.css`. Tailwind generates uti
   --color-orange-50: #fff7ed;
 
   --font-sans:
-    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-    sans-serif;
+    "Geist Sans", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
   --text-xs: 0.75rem;
   --text-xs--line-height: 1rem;
   --text-sm: 0.875rem;
@@ -86,7 +86,22 @@ Do not add a second token source, `tailwind.config.js`, or PostCSS configuration
 
 ## Typography
 
-System UI only; no external fonts.
+Geist Sans, self-hosted locally, with system UI fallbacks. No external font requests.
+
+The font file is `public/fonts/geist-font/Geist/webfonts/Geist[wght].woff2` (a WOFF2 variable font with a `wght` axis of 100–900, default 400). Declare it in `src/index.css` before `@theme`:
+
+```css
+@font-face {
+  font-family: "Geist Sans";
+  src: url("/fonts/geist-font/Geist/webfonts/Geist%5Bwght%5D.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+```
+
+Do not add Google Fonts, CDN font links, Next.js font helpers, or any other font package; the font must load locally with no external requests.
 
 | Role | Utilities |
 | --- | --- |

@@ -31,7 +31,7 @@ There is no test framework. Do not add one.
 - No storage, router, URL synchronization, deep links, or browser-history handling.
 - No state library, Context, reducer, or custom store.
 - No component library, shadcn/ui, Radix wrapper, icon library, animation library, or date library.
-- No external fonts, images, analytics, or third-party scripts.
+- No external font requests, images, analytics, or third-party scripts. Geist Sans is self-hosted from `public/fonts/` and declared with `@font-face` in `src/index.css`; do not add Google Fonts, CDN font links, Next.js font helpers, or font packages.
 - The only approved dependencies are `tailwindcss` and `@tailwindcss/vite`; setup is in `ARCHITECTURE.md § Tailwind CSS v4 setup`. Do not add `tailwind.config.js`, PostCSS, or Autoprefixer.
 - Do not add features outside `SPEC.md`.
 
@@ -74,6 +74,7 @@ There is no test framework. Do not add one.
 - Walk through `SPEC.md § Acceptance criteria` (AC-01 to AC-12).
 - Check 375px, 768px, and 1280px layouts, 200% zoom, keyboard-only flow, visible focus, and heading focus after view changes.
 - Confirm reduced motion, no white text on orange, no small orange text on white, and no horizontal scrolling.
+- Confirm Geist Sans is the computed body and control font, and that the page makes no external font requests.
 - Confirm no raw hex outside `@theme`, no unnecessary arbitrary values, no extra dependencies, and no content network requests.
 - Confirm the data has exactly 8 SOPs and 2 per category.
 
