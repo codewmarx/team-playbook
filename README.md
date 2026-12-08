@@ -103,9 +103,9 @@ team-playbook/
 ## AI tools used
 
 - **v0 (Vercel):** Used to create the initial UI mockup and design.
-- **OpenCode:** Used as the AI coding agent for development assistance, documentation, Git setup, and Tailwind CSS configuration.
+- **OpenCode:** Used as the AI coding agent for the general development assistance, and configuration.
 - **Models used:** DeepSeek V4.1 Flash and Muse Ember 1.1.
-- **ChatGPT:** Used as a light assistant for brainstorming ideas.
+- **ChatGPT:** Used as a light assistant for brainstorming i
 
 ## Limitations and future improvements
 
