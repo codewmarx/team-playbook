@@ -27,3 +27,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local agent tooling (skill bundles; not part of the app or deployment)
+.agents/
+.opencode/
