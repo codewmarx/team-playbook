@@ -126,10 +126,10 @@ export default function App() {
       </main>
 
       <footer className="border-t border-line bg-surface">
-        <div className="mx-auto flex w-full max-w-page flex-col gap-1 px-5 py-6 text-xs font-semibold uppercase tracking-label text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
-          <span>Team Playbook</span>
-          <span className="font-normal normal-case tracking-normal">
-            Good work, made a little easier.
+        <div className="mx-auto flex w-full max-w-page flex-col gap-1 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
+          <span className="text-sm font-semibold text-ink">Team Playbook</span>
+          <span className="text-sm text-muted">
+            Standard operating procedures for distributed teams.
           </span>
         </div>
       </footer>

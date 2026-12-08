@@ -29,10 +29,6 @@ export function Header() {
           </span>
           <span className="text-base font-semibold text-ink">
             Team <span className="font-normal">Playbook</span>
-            <span
-              aria-hidden="true"
-              className="ml-1 inline-block size-1.5 rounded-full bg-orange-600 align-middle"
-            />
           </span>
         </div>
       </div>
