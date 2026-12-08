@@ -20,12 +20,12 @@ export function LibraryView({
 
   return (
     <div className="mx-auto w-full max-w-page px-5 sm:px-8 lg:px-10">
-      <div className="border-b border-line py-8 sm:py-10">
+      <div className="border-b border-line py-6 sm:py-10">
         <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-label text-muted">
           <span aria-hidden="true" className="h-0.5 w-6 bg-orange-600" />
           The playbook
         </div>
-        <div className="mt-4 max-w-2xl">
+        <div className="mt-2 max-w-2xl sm:mt-3">
           <h1
             id="library-heading"
             ref={headingRef}
@@ -38,13 +38,13 @@ export function LibraryView({
               className="ml-1 inline-block size-2 rounded-full bg-orange-600 align-baseline"
             />
           </h1>
-          <p className="mt-4 text-base text-ink">
+          <p className="mt-2 text-base text-ink sm:mt-3">
             Find a process, follow its steps, and track your progress.
           </p>
         </div>
       </div>
 
-      <section aria-labelledby="library-heading" className="py-10 sm:py-12">
+      <section aria-labelledby="library-heading" className="pt-4 pb-10 sm:pt-6 sm:pb-12">
         <div className="flex h-12 w-full max-w-xl items-center gap-3 rounded-control border border-line bg-surface px-4 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-navy-900">
           <svg
             aria-hidden="true"
@@ -101,8 +101,11 @@ export function LibraryView({
           )}
         </div>
 
-        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-          <span className="text-xs font-semibold uppercase tracking-label text-muted">
+        <div className="mt-4 flex flex-col gap-3 sm:mt-5 sm:flex-row sm:items-center sm:gap-5">
+          <span
+            aria-hidden="true"
+            className="hidden text-xs font-semibold uppercase tracking-label text-muted sm:inline"
+          >
             Filter by
           </span>
           <div
@@ -132,7 +135,7 @@ export function LibraryView({
           </div>
         </div>
 
-        <div className="mt-8 text-sm text-muted">
+        <div className="mt-4 text-sm text-muted sm:mt-6">
           <p aria-live="polite">
             <span className="font-semibold text-ink">{count}</span> of{" "}
             {totalCount} SOPs
@@ -140,7 +143,7 @@ export function LibraryView({
         </div>
 
         {count > 0 ? (
-          <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-3 grid gap-5 sm:mt-4 sm:grid-cols-2 lg:grid-cols-3">
             {sops.map((sop) => (
               <SopCard
                 key={sop.id}
