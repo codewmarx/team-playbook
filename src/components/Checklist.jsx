@@ -1,13 +1,13 @@
 export function Checklist({ steps, checkedStepIds, onToggleStep }) {
   return (
-    <ol className="list-none border-t border-line p-0">
+    <ol className="list-none overflow-hidden rounded-card border border-line bg-surface p-0">
       {steps.map((step, index) => {
         const checked = checkedStepIds.includes(step.id)
 
         return (
-          <li key={step.id} className="border-b border-line">
+          <li key={step.id} className="border-b border-line last:border-b-0">
             <label
-              className={`flex min-h-12 cursor-pointer items-start gap-3 px-1 py-4 transition-colors duration-150 ease-standard ${
+              className={`flex min-h-12 cursor-pointer items-start gap-3 px-4 py-4 transition-colors duration-150 ease-standard sm:px-6 ${
                 checked ? 'bg-canvas' : 'bg-surface'
               }`}
             >
