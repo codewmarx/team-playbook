@@ -6,7 +6,7 @@ export function ProgressSummary({ completed, total, onReset }) {
   return (
     <section
       aria-labelledby="progress-heading"
-      className="mt-8 rounded-control border border-line bg-surface p-6"
+      className="mt-8 rounded-card border border-line bg-surface p-6"
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>

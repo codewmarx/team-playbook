@@ -1,14 +1,14 @@
 export function Checklist({ steps, checkedStepIds, onToggleStep }) {
   return (
-    <ol className="list-none overflow-hidden rounded-card border border-line bg-surface p-0">
+    <ol className="list-none overflow-hidden rounded-card border border-line bg-surface p-0 shadow-card">
       {steps.map((step, index) => {
         const checked = checkedStepIds.includes(step.id)
 
         return (
           <li key={step.id} className="border-b border-line last:border-b-0">
             <label
-              className={`flex min-h-12 cursor-pointer items-start gap-3 px-4 py-4 transition-colors duration-150 ease-standard sm:px-6 ${
-                checked ? 'bg-canvas' : 'bg-surface'
+              className={`flex min-h-12 cursor-pointer items-start gap-3 px-4 py-4 transition-colors duration-150 ease-standard has-[input:focus-visible]:bg-orange-50 sm:px-6 ${
+                checked ? 'bg-canvas hover:bg-line' : 'bg-surface hover:bg-canvas'
               }`}
             >
               <input
@@ -22,8 +22,10 @@ export function Checklist({ steps, checkedStepIds, onToggleStep }) {
               </span>
               <span className="min-w-0 flex-1">
                 <span
-                  className={`block text-base font-medium ${
-                    checked ? 'text-muted line-through' : 'text-ink'
+                  className={`block text-base ${
+                    checked
+                      ? 'font-medium text-muted line-through'
+                      : 'font-semibold text-ink'
                   }`}
                 >
                   {step.title}
@@ -35,11 +37,10 @@ export function Checklist({ steps, checkedStepIds, onToggleStep }) {
                 )}
               </span>
               <span
-                className={`whitespace-nowrap pt-0.5 text-xs font-semibold ${
-                  checked ? 'text-ink' : 'text-muted'
-                }`}
+                aria-hidden="true"
+                className="w-9 shrink-0 pt-0.5 text-right text-xs font-semibold text-muted"
               >
-                {checked ? 'Done' : 'To do'}
+                {checked ? 'Done' : ''}
               </span>
             </label>
           </li>
