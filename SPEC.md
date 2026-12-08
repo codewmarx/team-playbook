@@ -105,4 +105,4 @@ This document owns product behavior and scope. Implementation structure, design 
 - One anonymous user; English-only interface.
 - Modern evergreen browser with JavaScript enabled.
 - In-memory state is acceptable; reload resets the prototype.
-- Mock content is authored during implementation; no content-management workflow is required.
+- Mock content is authored locally in `src/data/sops.js`; no content-management workflow is required.

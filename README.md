@@ -2,41 +2,36 @@
 
 ## Overview
 
-Team Playbook is a searchable standard operating procedure (SOP) library for distributed teams. The goal is to give team members one place to find a documented process, follow its checklist, and confirm completion without asking for the latest version.
+Team Playbook is a searchable standard operating procedure (SOP) library for distributed teams. In distributed work, procedures are often scattered across documents and chat threads, so team members must ask colleagues for the current process. Team Playbook provides a single place to find a documented process, follow its checklist step by step, and confirm completion.
 
-This repository currently contains the project documentation, the Vite + React scaffold, and the Tailwind CSS v4 design-token setup. The application UI is not yet implemented.
-
-## Status
-
-- Project documentation, tooling, and Tailwind configuration are in place.
-- Application views and components have not been built yet.
+The application is a local-only prototype built over eight realistic mock SOPs. Product scope and acceptance criteria are defined in `SPEC.md`.
 
 ## Features
 
-The product scope is defined in `SPEC.md`. These MVP capabilities are planned and not yet implemented:
+- A library of eight SOPs across four categories: Onboarding, Engineering, People & Culture, and Customer Support.
+- Case-insensitive search across titles, summaries, categories, tags, and step titles, with matching results highlighted on each card.
+- Category filtering that combines with search, including an empty state with a reset action.
+- An SOP detail view showing category, owner, last-updated date, estimated time, and step count.
+- An interactive checklist of native checkboxes with a live completed count, percentage, and progress bar.
+- Automatic completion confirmation at 100 percent, with a separate return action and a reset for checked steps.
+- Responsive layout from mobile to desktop and full keyboard operability with visible focus indicators.
 
-- A library of eight SOPs across four categories.
-- Case-insensitive search across titles, summaries, categories, tags, and step titles.
-- Category filtering, combined with search, including an empty state.
-- An SOP detail view with metadata and an ordered checklist.
-- An interactive checklist with live completed count, percentage, and progress bar.
-- An inline completion confirmation at 100 percent, with a reset action.
-- Responsive layout and keyboard-accessible controls.
+### User workflow
 
-Currently implemented:
-
-- Vite + React development and build setup.
-- Tailwind CSS v4 with the project design tokens in `src/index.css`.
-- Lint and build scripts.
+1. Browse the library, or search and filter to find a process.
+2. Open an SOP to review its summary, metadata, and ordered steps.
+3. Check off each step; progress updates immediately.
+4. At 100 percent, a completion panel confirms the result. Returning to the library preserves the search, filters, progress, and scroll position for the session.
 
 ## Technology stack
 
-- React 19
+- React 19 and React DOM
 - Vite 8
 - JavaScript and JSX
-- Tailwind CSS v4 (via `@tailwindcss/vite`)
-- Oxlint
-- npm
+- Tailwind CSS v4 via `@tailwindcss/vite` (design tokens defined in `src/index.css`)
+- Oxlint for linting
+- npm for package management
+- Geist Sans, self-hosted from `public/fonts/`; no external font requests
 
 ## Getting started
 
@@ -57,16 +52,16 @@ npm install
 npm run dev
 ```
 
-The app runs at `http://localhost:5173` by default.
+The application runs at `http://localhost:5173` by default.
 
-### Production build
+### Production build and preview
 
 ```bash
 npm run build
 npm run preview
 ```
 
-Lint the code with:
+### Lint
 
 ```bash
 npm run lint
@@ -77,39 +72,39 @@ npm run lint
 ```text
 team-playbook/
 ├── SPEC.md            # Product scope and acceptance criteria
+├── PRODUCT.md         # Product context and principles
 ├── ARCHITECTURE.md    # Stack, structure, data, and state
-├── DESIGN.md          # Visual system, tokens, layout, accessibility
+├── DESIGN.md          # Visual system, tokens, layout, and accessibility
 ├── AGENTS.md          # Implementation constraints and workflow
 ├── index.html
 ├── package.json
 ├── vite.config.js     # React and Tailwind plugins
-├── public/
+├── public/            # Favicon and self-hosted Geist Sans font
 └── src/
     ├── main.jsx
-    ├── App.jsx        # Currently the Vite starter
-    ├── App.css
-    ├── index.css      # Tailwind import and @theme tokens
-    └── assets/
+    ├── App.jsx        # View state and navigation wiring
+    ├── index.css      # Tailwind import, @theme tokens, and Geist Sans @font-face
+    ├── components/    # Header, LibraryView, SopCard, SopDetailView, Checklist, ProgressSummary, CompletionPanel
+    ├── data/          # Local mock SOP data (sops.js)
+    └── utils/         # Search filtering and progress helpers
 ```
-
-The planned `src/data`, `src/utils`, and `src/components` directories do not exist yet.
 
 ## Implementation notes
 
-- The prototype is intended to use local mock data only.
-- Application state is intended to live in memory; reloading resets it.
-- There is no backend, authentication, database, API, or persistent storage.
-- There is no router; navigation is planned as in-memory view state.
+- The prototype uses local mock data only (`src/data/sops.js`); there is no backend, authentication, database, API, or persistent storage.
+- All state lives in memory. Reloading the page resets the search, filters, selected view, and checklist progress.
+- There is no router or URL synchronization; navigation is in-memory view state, and returning from an SOP restores the previous Library scroll position.
 - Design tokens are defined once in `src/index.css` and consumed through Tailwind utilities.
 
 ## AI tools used
 
-- OpenCode, an AI coding agent, was used for documentation, Git setup, and Tailwind configuration.
-- Model: DeepSeek V4.1 Flash.
+- **v0 (Vercel):** Used to create the initial UI mockup and design.
+- **OpenCode:** Used as the AI coding agent for development assistance, documentation, Git setup, and Tailwind CSS configuration.
+- **Models used:** DeepSeek V4.1 Flash and Muse Ember 1.1.
+- **ChatGPT:** Used as a light assistant for brainstorming ideas.
 
 ## Limitations and future improvements
 
-- The application UI is not implemented; `src/App.jsx` is still the Vite starter.
-- No persistence, routing, or multi-user support is planned for the prototype.
-- There is no test framework; verification is manual plus lint and build.
-- Next steps: build the components and data layer, implement the checklist and progress flow, then verify accessibility, responsiveness, and the acceptance criteria in `SPEC.md`.
+- No persistence, routing, deep links, accounts, or multi-user support; these are outside the prototype's scope.
+- No content-management features (creation, editing, publishing) — SOP content is authored directly in `src/data/sops.js`.
+- There is no test framework; verification is manual (against the acceptance criteria in `SPEC.md`) plus lint and build.

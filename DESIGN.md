@@ -5,7 +5,7 @@
 - Professional, people-first, and calm: strong navy type, white surfaces, thin borders, generous whitespace.
 - Light interface with one warm accent. Orange is a small minority of any view, never a second dominant color.
 - Typography, spacing, and restrained borders create hierarchy. No gradients, glassmorphism, or heavy shadows.
-- Original interface: borrow only the general SOP-library concept, not Whale’s branding, layout, copy, or assets.
+- Original interface and copy. No external brand assets are used.
 - Brand: “Team Playbook” wordmark plus a small inline page-stack mark. No external images or account chrome.
 
 ## Color
@@ -36,51 +36,15 @@ Rules:
 
 All tokens live in one `@theme` block in `src/index.css`. Tailwind generates utilities from these names; do not duplicate values in components.
 
-```css
-@import "tailwindcss";
+Tokens defined in the `@theme` block in `src/index.css`:
 
-@theme {
-  --color-ink: #0f2537;
-  --color-muted: #475569;
-  --color-canvas: #f8fafc;
-  --color-surface: #ffffff;
-  --color-line: #e2e8f0;
-
-  --color-navy-900: #0f2537;
-  --color-navy-700: #1e3a52;
-  --color-orange-500: #f97316;
-  --color-orange-600: #ea580c;
-  --color-orange-700: #c2410c;
-  --color-orange-50: #fff7ed;
-
-  --font-sans:
-    "Geist Sans", system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
-  --text-xs: 0.75rem;
-  --text-xs--line-height: 1rem;
-  --text-sm: 0.875rem;
-  --text-sm--line-height: 1.25rem;
-  --text-base: 1rem;
-  --text-base--line-height: 1.625rem;
-  --text-lg: 1.125rem;
-  --text-lg--line-height: 1.625rem;
-  --text-xl: 1.5rem;
-  --text-xl--line-height: 2rem;
-  --text-2xl: 2rem;
-  --text-2xl--line-height: 2.5rem;
-  --text-3xl: clamp(1.875rem, 4vw, 2.75rem);
-  --text-3xl--line-height: 1.1;
-  --tracking-label: 0.08em;
-
-  --radius-control: 0.625rem;
-  --radius-card: 1rem;
-  --shadow-card: 0 1px 2px rgb(15 37 55 / 0.06);
-  --shadow-card-hover: 0 12px 28px rgb(15 37 55 / 0.1);
-  --container-page: 70rem;
-  --container-detail: 48rem;
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-}
-```
+- Colors: see the table above.
+- Font: Geist Sans (variable, weights 100–900) with system UI fallbacks.
+- Text sizes: `xs` through `2xl`, plus a fluid `3xl`; label tracking `0.08em`.
+- Radii: `control` (buttons) and `card` (cards and panels).
+- Shadows: `card` and `card-hover`.
+- Containers: `page` (70rem) and `detail` (48rem).
+- Motion easing: `standard`.
 
 Do not add a second token source, `tailwind.config.js`, or PostCSS configuration.
 
@@ -88,20 +52,7 @@ Do not add a second token source, `tailwind.config.js`, or PostCSS configuration
 
 Geist Sans, self-hosted locally, with system UI fallbacks. No external font requests.
 
-The font file is `public/fonts/geist-font/Geist/webfonts/Geist[wght].woff2` (a WOFF2 variable font with a `wght` axis of 100–900, default 400). Declare it in `src/index.css` before `@theme`:
-
-```css
-@font-face {
-  font-family: "Geist Sans";
-  src: url("/fonts/geist-font/Geist/webfonts/Geist%5Bwght%5D.woff2")
-    format("woff2");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-```
-
-Do not add Google Fonts, CDN font links, Next.js font helpers, or any other font package; the font must load locally with no external requests.
+The font file is `public/fonts/geist-font/Geist/webfonts/Geist[wght].woff2`, declared with `@font-face` in `src/index.css` before `@theme`. No external font requests.
 
 | Role | Utilities |
 | --- | --- |
@@ -140,18 +91,18 @@ At 375px and at 200% zoom, content must remain readable with no horizontal scrol
 | --- | --- |
 | Primary button | Navy background, white text, `rounded-control`, `min-h-11`, navy focus outline |
 | Secondary button | Surface background, line border, ink text, `min-h-11` |
-| Quiet action | Text-only reset/back action, navy text, underline on hover, 44px target |
+| Quiet action | Text-only reset/back action, 44px target; back is muted with navy hover, reset underlines on hover |
 | Search | 48px field, visible or visually hidden label, decorative magnifier, 44px clear button |
 | Filter chip | `rounded-full`, `min-h-11`; selected navy/white, unselected surface/line; use `aria-pressed` |
 | Category badge | `orange-50` background, ink text, `orange-600` dot, uppercase label |
 | SOP card | Whole card is a button; white surface, line border, 24px padding, `shadow-card`; title, summary, metadata, progress |
 | Progress | `h-2` line track, orange-700 fill, inline percentage width; show count and percentage |
-| Checklist row | Native checkbox with label, `min-h-12`, line border; checked row uses canvas background |
-| Completion panel | Navy panel, white text, orange icon disc, white action button, orange focus outline |
+| Checklist row | Native checkbox with step number and label, `min-h-12`, line border; checked row uses canvas background and a Done marker |
+| Completion panel | Navy panel, white text, orange icon disc; separate primary button beneath the panel with navy focus outline |
 | Empty state | Dashed border, centered copy, one action to clear search and filters |
 | Skip link | Hidden until focused; jumps to `<main id="main">` |
 
-Use documented token utilities rather than arbitrary values. Keep semantic markup and token-backed utilities so components remain easy to regenerate.
+Use documented token utilities rather than arbitrary values.
 
 ## Accessibility
 
@@ -177,5 +128,3 @@ Target WCAG 2.1 AA.
 - Do not use emojis, exclamation marks, or “click here.”
 - Use “Back to library,” “Reset checklist,” “Clear search and filters,” and “2 of 4 steps complete.”
 - Completion copy: “You completed [SOP title].” Empty state: “No SOPs match those filters.”
-
-For v0 handoff, keep components semantic, token-based, and props-driven so they regenerate without bespoke classes.

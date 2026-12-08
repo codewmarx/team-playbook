@@ -56,16 +56,7 @@ There is no test framework. Do not add one.
 - Do not delete scaffold assets in `src/assets/` or `public/`.
 - Do not edit these documents to make a shortcut pass; if a document is wrong, stop and ask.
 - Do not add README content unless explicitly requested.
-- Expected changes: Tailwind packages, the Vite plugin, `src/index.css`, `src/App.jsx`, new data/utils/components, deleting `src/App.css` after removing its import, and updating `index.html` title/meta only.
 - Never run destructive cleanup commands.
-
-## Workflow
-
-1. Apply the Tailwind v4 setup from `ARCHITECTURE.md`.
-2. Create the mock data and `searchSops.js` / `progress.js`.
-3. Build components in this order: `Header`, `SopCard`, `Checklist`, `ProgressSummary`, `CompletionPanel`, `LibraryView`, `SopDetailView`.
-4. Wire state, derived data, and handlers in `App.jsx`.
-5. Remove the scaffold UI, update the page title, then run verification.
 
 ## Verification
 

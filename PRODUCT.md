@@ -31,20 +31,10 @@ Used in the browser during everyday work across distributed, remote-friendly tea
 - Session-only state: no backend, authentication, accounts, database, API, network content, analytics, routing, deep links, browser history, or storage.
 - Local mock data only; no content management, editing, comments, sharing, export, or print layout.
 - UI stack: React 19, Vite 8, JavaScript/JSX, Tailwind CSS v4. Self-hosted Geist Sans; no external font requests, images, or icon libraries.
-- Undecided: deployment target, formal accessibility conformance level, and any real customer data.
 
 ## Brand Commitments
 
 The product name is "Team Playbook." Voice is professional, plain, second person, and sentence case, with direct verbs and no emojis or exclamation marks. No logo suite or real customer assets exist.
-
-## Evidence on Hand
-
-- Product and behavior: `SPEC.md`.
-- Structure, data shape, and flow: `ARCHITECTURE.md`.
-- Visual tokens, patterns, accessibility, and copy: `DESIGN.md`.
-- Working rules and verification: `AGENTS.md`.
-- Content: eight authored mock SOPs in `src/data/sops.js`; no real company procedures, testimonials, benchmarks, or press.
-- Assets: self-hosted Geist Sans variable WOFF2 with its OFL license in `public/fonts/`. No stock photography.
 
 ## Product Principles
 
@@ -55,4 +45,4 @@ The product name is "Team Playbook." Voice is professional, plain, second person
 
 ## Accessibility & Inclusion
 
-Keyboard-operable flow with visible focus, heading focus on view change, native checkboxes, progressbar semantics, polite live regions, reduced-motion support, and no horizontal scroll at 375px or 200% zoom. No formal conformance level is recorded.
+Keyboard-operable flow with visible focus, native checkboxes, progressbar semantics, polite live regions, reduced-motion support, and no horizontal scroll at 375px or 200% zoom. Focus moves to the new view heading when a view opens and returns to the originating card when coming back. No formal conformance level is recorded.

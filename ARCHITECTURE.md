@@ -12,32 +12,10 @@ Product behavior is owned by `SPEC.md`; visual values by `DESIGN.md`.
 
 ## Tailwind CSS v4 setup
 
-Add only `tailwindcss` and `@tailwindcss/vite`:
-
-```bash
-npm install tailwindcss @tailwindcss/vite
-```
-
-Add the plugin while preserving the existing React plugin and devtools settings:
-
-```js
-import tailwindcss from '@tailwindcss/vite'
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
-
-export default defineConfig({
-  devtools: { apply: 'serve' },
-  plugins: [react(), tailwindcss()],
-})
-```
-
-`src/index.css` starts with:
-
-```css
-@import "tailwindcss";
-```
-
-Do not add `tailwind.config.js`, `postcss.config.js`, Autoprefixer, or Tailwind v3 `@tailwind` directives.
+- Dependencies: `tailwindcss` and `@tailwindcss/vite` (see `package.json`).
+- `vite.config.js` registers `react()` and `tailwindcss()`, preserving the React plugin and devtools (`apply: 'serve'`).
+- `src/index.css` begins with `@import "tailwindcss";`, followed by the Geist Sans `@font-face` declaration and the `@theme` tokens.
+- No `tailwind.config.js`, PostCSS, Autoprefixer, or Tailwind v3 `@tailwind` directives.
 
 ## Project structure
 
@@ -61,9 +39,8 @@ src/
     └── CompletionPanel.jsx
 ```
 
-- `src/index.css` owns Tailwind, the `@theme` tokens, and minimal base styles.
-- `src/App.css` is scaffold styling; remove its import and delete it once unreferenced.
-- Leave scaffold assets in `src/assets/` and `public/` in place.
+- `src/index.css` owns Tailwind, the `@theme` tokens, the Geist Sans `@font-face`, and minimal base styles.
+- Scaffold assets in `src/assets/` and `public/` are unused and left in place.
 
 ## Components
 
@@ -92,33 +69,15 @@ export const SOP_CATEGORIES = [
   'Customer Support',
 ]
 
-export const sops = [
-  {
-    id: 'support-resolve-refund',
-    title: 'Resolve a refund request',
-    summary: 'Confirm eligibility, process the refund, and close the loop.',
-    category: 'Customer Support',
-    owner: 'Customer Experience',
-    updated: 'Nov 18, 2026',
-    estimatedMinutes: 12,
-    tags: ['refund', 'billing'],
-    steps: [
-      {
-        id: 'verify-order',
-        title: 'Verify the order and purchase date',
-        description: 'Check the order ID and refund window.',
-      },
-      // 3–6 steps per SOP.
-    ],
-  },
-]
+export const sops = [/* eight SOP objects; shape below */]
 ```
 
+Each SOP has `id`, `title`, `summary`, `category` (one of `SOP_CATEGORIES`), `owner`, `updated`, `estimatedMinutes`, `tags`, and `steps` (3–6). Each step has `id`, `title`, and an optional `description`.
+
 - `id` and step IDs are unique kebab-case strings.
-- `category` is one value from `SOP_CATEGORIES`.
 - `updated` is a display-ready string; do not parse dates.
 - `tags` are lowercase searchable keywords.
-- Step descriptions are optional. Dataset counts and content rules are in `SPEC.md § Content requirements`.
+- Dataset counts and content rules are in `SPEC.md § Content requirements`.
 - Completion state is never written back into `sops`.
 
 ## State and data flow
@@ -133,10 +92,10 @@ const [completedBySop, setCompletedBySop] = useState({})
 `completedBySop` maps SOP IDs to checked step IDs:
 
 ```js
-{ 'support-resolve-refund': ['verify-order', 'issue-refund'] }
+{ [sopId]: [stepId, /* ...checked step IDs */] }
 ```
 
-Key handlers: `openSop`, `returnToLibrary`, `clearQuery`, `selectCategory`, `clearFilters`, `toggleStep`, and `resetSop`.
+Key handlers in `App`: `openSop`, `returnToLibrary`, `toggleStep`, and `resetSop`. Search and filter changes call the `useState` setters directly, passed to `LibraryView` as callbacks.
 
 Derive visible SOPs, the selected SOP, counts, percentages, and completion during render; do not store derived state.
 
@@ -164,5 +123,3 @@ completedBySop → progress helpers → detail progress + Library card progress
 - `src/index.css` owns `@import "tailwindcss";` and the `@theme` tokens from `DESIGN.md § Design tokens`.
 - Use token-backed Tailwind utilities. Do not add a second token source, `tailwind.config.js`, or PostCSS.
 - Styling rules, custom CSS exceptions, and the progress-width inline exception are in `AGENTS.md`.
-
-Coding rules and verification are owned by `AGENTS.md`.
