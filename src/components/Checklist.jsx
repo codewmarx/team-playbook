@@ -40,7 +40,7 @@ export function Checklist({ steps, checkedStepIds, onToggleStep }) {
                 aria-hidden="true"
                 className="w-9 shrink-0 pt-0.5 text-right text-xs font-semibold text-muted"
               >
-                {checked ? 'Done' : ''}
+                {checked ? 'Done' : 'To do'}
               </span>
             </label>
           </li>
