@@ -1,6 +1,6 @@
-import { Checklist } from './Checklist.jsx'
-import { CompletionPanel } from './CompletionPanel.jsx'
-import { ProgressSummary } from './ProgressSummary.jsx'
+import { Checklist } from "./Checklist.jsx";
+import { CompletionPanel } from "./CompletionPanel.jsx";
+import { ProgressSummary } from "./ProgressSummary.jsx";
 
 export function SopDetailView({
   headingRef,
@@ -10,16 +10,16 @@ export function SopDetailView({
   onToggleStep,
   onReset,
 }) {
-  const total = sop.steps.length
-  const completed = checkedStepIds.length
-  const complete = total > 0 && completed >= total
+  const total = sop.steps.length;
+  const completed = checkedStepIds.length;
+  const complete = total > 0 && completed >= total;
 
   const metadata = [
-    { label: 'Owner', value: sop.owner },
-    { label: 'Last updated', value: sop.updated },
-    { label: 'Est. time', value: `${sop.estimatedMinutes} min` },
-    { label: 'Steps', value: `${total} steps` },
-  ]
+    { label: "Owner", value: sop.owner },
+    { label: "Last updated", value: sop.updated },
+    { label: "Est. time", value: `${sop.estimatedMinutes} min` },
+    { label: "Steps", value: `${total} steps` },
+  ];
 
   return (
     <div className="mx-auto w-full max-w-detail px-5 py-8 sm:px-8 sm:py-10">
@@ -106,10 +106,8 @@ export function SopDetailView({
           />
         </div>
 
-        {complete && (
-          <CompletionPanel sopTitle={sop.title} onBack={onBack} />
-        )}
+        {complete && <CompletionPanel sopTitle={sop.title} onBack={onBack} />}
       </article>
     </div>
-  )
+  );
 }

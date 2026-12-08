@@ -1,10 +1,10 @@
-import { progressPercent } from '../utils/progress.js'
+import { progressPercent } from "../utils/progress.js";
 
 export function SopCard({ sop, checkedCount = 0, onOpen }) {
-  const total = sop.steps.length
-  const percent = progressPercent(checkedCount, total)
-  const started = checkedCount > 0
-  const complete = checkedCount >= total
+  const total = sop.steps.length;
+  const percent = progressPercent(checkedCount, total);
+  const started = checkedCount > 0;
+  const complete = checkedCount >= total;
 
   return (
     <button
@@ -14,7 +14,10 @@ export function SopCard({ sop, checkedCount = 0, onOpen }) {
     >
       <span className="flex items-center justify-between gap-3">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 px-2.5 py-1 text-xs font-semibold uppercase tracking-label text-ink">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-orange-600" />
+          <span
+            aria-hidden="true"
+            className="size-1.5 rounded-full bg-orange-600"
+          />
           {sop.category}
         </span>
         <span aria-hidden="true" className="text-muted">
@@ -49,7 +52,7 @@ export function SopCard({ sop, checkedCount = 0, onOpen }) {
           <span className="flex items-center justify-between gap-3 text-xs">
             <span className="font-medium text-ink">
               {complete
-                ? 'Completed'
+                ? "Completed"
                 : `${checkedCount} of ${total} steps complete`}
             </span>
             <span className="text-muted">{percent}%</span>
@@ -63,5 +66,5 @@ export function SopCard({ sop, checkedCount = 0, onOpen }) {
         </span>
       )}
     </button>
-  )
+  );
 }

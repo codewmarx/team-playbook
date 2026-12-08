@@ -27,7 +27,7 @@ export const sops = [
         id: "set-up-workspace",
         title: "Set up your workspace and equipment",
         description:
-          "Confirm your laptop, monitor, and accounts are ready before your first meeting.",
+          "Confirm your laptop, monitor, and desk are ready before your first meeting.",
       },
       {
         id: "meet-team",
@@ -37,10 +37,13 @@ export const sops = [
       {
         id: "complete-forms",
         title: "Complete your onboarding forms",
+        description: "Submit your payroll, benefits, and policy forms.",
       },
       {
         id: "set-first-goals",
         title: "Set your goals for the first week",
+        description:
+          "Choose a few outcomes for the week and share them with your manager.",
       },
     ],
   },
@@ -57,20 +60,25 @@ export const sops = [
     steps: [
       {
         id: "review-tools",
-        title: "Review the tools required for your role",
+        title: "Check your role's tool list",
+        description:
+          "Note each tool and the access level your role needs.",
       },
       {
-        id: "submit-request",
+        id: "submit-access-request",
         title: "Submit an access request to IT",
         description: "Include the systems and permission level you need.",
       },
       {
         id: "set-up-accounts",
         title: "Set up your accounts and security settings",
+        description:
+          "Turn on multi-factor authentication and store your recovery codes safely.",
       },
       {
         id: "confirm-access",
         title: "Confirm you can access your team workspace",
+        description: "Try your main tools and report anything that is still locked.",
       },
     ],
   },
@@ -88,14 +96,19 @@ export const sops = [
       {
         id: "confirm-approval",
         title: "Confirm your pull request is approved",
+        description:
+          "Check that required reviewers have approved and no comments are unresolved.",
       },
       {
         id: "check-tests",
         title: "Check that automated tests have passed",
+        description:
+          "Confirm the latest commit has a passing run, not an earlier one.",
       },
       {
         id: "merge-release",
         title: "Merge the change into the release branch",
+        description: "Merge and confirm the release build starts.",
       },
       {
         id: "monitor-deploy",
@@ -105,10 +118,14 @@ export const sops = [
       {
         id: "verify-production",
         title: "Verify the change in production",
+        description:
+          "Confirm the key user path works and logs and error rates are normal.",
       },
       {
         id: "share-release",
         title: "Share the release update with your team",
+        description:
+          "Include what changed, who is affected, and when it went live.",
       },
     ],
   },
@@ -125,15 +142,21 @@ export const sops = [
     steps: [
       {
         id: "gather-timeline",
-        title: "Gather the incident timeline and context",
+        title: "Build the incident timeline",
+        description:
+          "Pull alerts, chat history, and deployment records into one place.",
       },
       {
         id: "invite-review",
         title: "Invite the people involved to a review",
+        description:
+          "Include responders and anyone affected by the incident.",
       },
       {
         id: "document-impact",
         title: "Document what happened and its impact",
+        description:
+          "Note the duration, affected customers, and business impact.",
       },
       {
         id: "identify-factors",
@@ -143,6 +166,7 @@ export const sops = [
       {
         id: "agree-actions",
         title: "Agree on owners and follow-up actions",
+        description: "Give every action an owner and a due date.",
       },
     ],
   },
@@ -159,19 +183,25 @@ export const sops = [
       {
         id: "prepare-agenda",
         title: "Prepare a shared agenda",
-        description: "Add topics in advance so both sides can prepare.",
+        description:
+          "Add topics in advance so both sides can contribute.",
       },
       {
         id: "check-in",
-        title: "Check in on how things are going",
+        title: "Ask how things are going and what support is needed",
+        description:
+          "Start with workload and wellbeing, not status updates.",
       },
       {
         id: "discuss-priorities",
-        title: "Discuss priorities and any blockers",
+        title: "Review priorities and current blockers",
+        description:
+          "Cover progress, risks, and anything blocking the week ahead.",
       },
       {
         id: "share-feedback",
         title: "Share feedback and agree on next steps",
+        description: "Be specific and agree on concrete next steps.",
       },
     ],
   },
@@ -187,19 +217,27 @@ export const sops = [
     steps: [
       {
         id: "check-balance",
-        title: "Check your available time-off balance",
+        title: "Check your remaining time off",
+        description:
+          "Review your allowance in the HR system before you pick dates.",
       },
       {
         id: "talk-manager",
         title: "Talk through your dates with your manager",
+        description:
+          "Confirm coverage and timing before you submit the request.",
       },
       {
-        id: "submit-request",
-        title: "Submit your request in the people system",
+        id: "submit-time-off-request",
+        title: "Submit your request in the HR system",
+        description:
+          "Include dates, coverage, and any approvals your team requires.",
       },
       {
         id: "update-calendar",
-        title: "Add your approved time away to the team calendar",
+        title: "Add your approved time off to the team calendar",
+        description:
+          "Mark the dates as out of office and name a backup contact.",
       },
     ],
   },
@@ -222,19 +260,26 @@ export const sops = [
       {
         id: "confirm-reason",
         title: "Confirm the customer's reason",
+        description:
+          "Record the reason category so refund reporting stays accurate.",
       },
       {
         id: "process-refund",
         title: "Process the refund in billing",
+        description:
+          "Issue the full or approved partial amount, then note the confirmation number.",
       },
       {
         id: "update-ticket",
-        title: "Update the ticket",
-        description: "Record the refund ID and outcome.",
+        title: "Log the refund in the ticket",
+        description:
+          "Include the amount, refund ID, and outcome.",
       },
       {
         id: "close-loop",
-        title: "Close the loop with the customer",
+        title: "Confirm the outcome with the customer",
+        description:
+          "Send the resolution, amount, and expected timeline.",
       },
     ],
   },
@@ -251,23 +296,33 @@ export const sops = [
     steps: [
       {
         id: "assess-issue",
-        title: "Assess the issue and its urgency",
+        title: "Confirm the issue's severity",
+        description:
+          "Compare the issue with the severity levels before escalating.",
       },
       {
         id: "gather-context",
-        title: "Gather the customer and ticket context",
+        title: "Collect the account and ticket details",
+        description:
+          "Note the environment, reproduction steps, and customer impact.",
       },
       {
         id: "notify-contact",
-        title: "Notify the appropriate escalation contact",
+        title: "Notify the on-call escalation contact",
+        description:
+          "Link the ticket and summarize the impact in the alert.",
       },
       {
         id: "inform-customer",
-        title: "Keep the customer informed",
+        title: "Send the customer an update",
+        description:
+          "Explain what happens next and when they will hear from you.",
       },
       {
         id: "document-outcome",
-        title: "Document the outcome and follow up",
+        title: "Log the resolution and follow-up",
+        description:
+          "Record the outcome and any remaining actions in the ticket.",
       },
     ],
   },
