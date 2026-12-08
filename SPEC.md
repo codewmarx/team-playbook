@@ -96,7 +96,7 @@ This document owns product behavior and scope. Implementation structure, design 
 - **AC-07 — Completion:** The final step shows the inline confirmation naming the SOP; unchecking hides it.
 - **AC-08 — Continuity:** Back preserves query and category; cards show progress or completion; reopening preserves checks.
 - **AC-09 — Reset:** Reset clears the open SOP, hides its confirmation, and returns its card progress to zero.
-- **AC-10 — Accessibility:** The flow is keyboard-operable with visible focus. Focus moves to the new view heading; checkboxes are native; progress uses progressbar semantics; result and completion changes use live regions.
+- **AC-10 — Accessibility:** The flow is keyboard-operable with visible focus. Focus moves to the new view heading when a view opens and returns to the card that opened the SOP; checkboxes are native; progress uses progressbar semantics; result and completion changes use live regions.
 - **AC-11 — Responsive:** At 375px, 768px, and 1280px there is no horizontal scroll, cards reflow 1/2/3 columns, detail stays readable, and targets are usable.
 - **AC-12 — Local-only:** Content comes from local mock data with no content network requests; no uncaught console errors occur.
 

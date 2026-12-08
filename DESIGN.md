@@ -165,7 +165,7 @@ Target WCAG 2.1 AA.
 - Progress uses `role="progressbar"` with min, max, current, and human-readable `aria-valuetext`.
 - Announce completion through a polite live status region; keep buttons outside that region.
 - Never rely on color alone for checked, selected, category, or progress state.
-- Move focus to the new view heading when switching views; programmatic heading focus shows no ring.
+- Move focus to the new view heading when opening a view, and return focus to the card that opened the SOP when coming back; programmatic focus shows no ring and does not scroll.
 - Support 200% zoom and 375px width without horizontal scrolling.
 - Respect `prefers-reduced-motion`.
 - Give icon-only controls an accessible name; mark decorative icons `aria-hidden="true"`.

@@ -15,6 +15,8 @@ export default function App() {
   const previousViewId = useRef(null)
   const libraryScrollY = useRef(0)
   const restoreLibraryScroll = useRef(false)
+  const sopCardRefs = useRef({})
+  const lastOpenedSopId = useRef(null)
 
   const selectedSop =
     sops.find((sop) => sop.id === selectedSopId) ?? null
@@ -26,13 +28,21 @@ export default function App() {
     : []
 
   useEffect(() => {
-    if (previousViewId.current === activeViewId || !headingRef.current) {
-      previousViewId.current = activeViewId
+    if (previousViewId.current === activeViewId) return
+
+    previousViewId.current = activeViewId
+
+    const triggerCard =
+      activeViewId === null && lastOpenedSopId.current
+        ? sopCardRefs.current[lastOpenedSopId.current]
+        : null
+
+    if (triggerCard) {
+      triggerCard.focus({ preventScroll: true })
       return
     }
 
-    previousViewId.current = activeViewId
-    headingRef.current.focus({ preventScroll: true })
+    headingRef.current?.focus({ preventScroll: true })
   }, [activeViewId])
 
   useLayoutEffect(() => {
@@ -43,6 +53,7 @@ export default function App() {
   }, [activeViewId])
 
   function openSop(sopId) {
+    lastOpenedSopId.current = sopId
     libraryScrollY.current = window.scrollY
     setSelectedSopId(sopId)
     window.scrollTo({ top: 0 })
@@ -96,6 +107,7 @@ export default function App() {
         ) : (
           <LibraryView
             headingRef={headingRef}
+            cardRefs={sopCardRefs}
             sops={visibleSops}
             query={query}
             category={category}

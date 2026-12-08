@@ -5,6 +5,7 @@ const FILTERS = ["All", ...SOP_CATEGORIES];
 
 export function LibraryView({
   headingRef,
+  cardRefs,
   sops,
   query,
   category,
@@ -147,6 +148,13 @@ export function LibraryView({
             {sops.map((sop) => (
               <SopCard
                 key={sop.id}
+                cardRef={(node) => {
+                  if (node) {
+                    cardRefs.current[sop.id] = node;
+                  } else {
+                    delete cardRefs.current[sop.id];
+                  }
+                }}
                 sop={sop}
                 checkedCount={getProgress(sop.id)}
                 onOpen={() => onOpenSop(sop.id)}

@@ -155,8 +155,8 @@ completedBySop → progress helpers → detail progress + Library card progress
 
 - `selectedSopId === null` renders the Library; a valid ID renders detail; an unknown ID falls back to the Library.
 - There is no router or URL synchronization. Reload returns to the initial Library.
-- Opening an SOP starts its detail view at the top; focus behavior is specified in `DESIGN.md § Accessibility`.
-- Return to the Library by restoring the scroll position saved when the SOP was opened. The initial Library visit starts at the top.
+- Opening an SOP starts its detail view at the top and moves focus to the detail heading.
+- Return to the Library by restoring the scroll position saved when the SOP was opened and focusing that SOP’s card. The initial Library visit starts at the top with no focus change.
 - Do not restore browser history. Empty results remain in the Library view.
 
 ## Styling notes

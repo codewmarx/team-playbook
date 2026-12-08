@@ -1,6 +1,6 @@
 import { progressPercent } from "../utils/progress.js";
 
-export function SopCard({ sop, checkedCount = 0, onOpen }) {
+export function SopCard({ sop, cardRef, checkedCount = 0, onOpen }) {
   const total = sop.steps.length;
   const percent = progressPercent(checkedCount, total);
   const started = checkedCount > 0;
@@ -9,6 +9,7 @@ export function SopCard({ sop, checkedCount = 0, onOpen }) {
   return (
     <button
       type="button"
+      ref={cardRef}
       onClick={onOpen}
       className="flex h-full w-full flex-col rounded-card border border-line bg-surface p-6 text-left shadow-card transition-colors duration-150 ease-standard hover:border-navy-700 hover:shadow-card-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900"
     >
