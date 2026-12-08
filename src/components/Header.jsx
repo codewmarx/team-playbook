@@ -35,13 +35,6 @@ export function Header() {
             />
           </span>
         </div>
-        <div className="hidden items-center gap-2.5 text-xs font-semibold text-muted sm:flex">
-          <span
-            aria-hidden="true"
-            className="size-1.5 rounded-full bg-orange-600"
-          />
-          A little clarity goes a long way
-        </div>
       </div>
     </header>
   );
