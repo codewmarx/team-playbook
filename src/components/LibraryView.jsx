@@ -149,7 +149,7 @@ export function LibraryView({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => onCategoryChange(item)}
-                  className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors duration-150 ease-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 ${
+                  className={`min-h-11 rounded-control border px-4 text-sm font-semibold transition-colors duration-150 ease-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 ${
                     selected
                       ? "border-navy-900 bg-navy-900 text-white"
                       : "border-line bg-surface text-ink hover:border-navy-700"
