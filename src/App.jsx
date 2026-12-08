@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Header } from './components/Header.jsx'
 import { LibraryView } from './components/LibraryView.jsx'
 import { SopDetailView } from './components/SopDetailView.jsx'
@@ -13,6 +13,8 @@ export default function App() {
 
   const headingRef = useRef(null)
   const previousViewId = useRef(null)
+  const libraryScrollY = useRef(0)
+  const restoreLibraryScroll = useRef(false)
 
   const selectedSop =
     sops.find((sop) => sop.id === selectedSopId) ?? null
@@ -33,14 +35,22 @@ export default function App() {
     headingRef.current.focus({ preventScroll: true })
   }, [activeViewId])
 
+  useLayoutEffect(() => {
+    if (!restoreLibraryScroll.current) return
+
+    restoreLibraryScroll.current = false
+    window.scrollTo({ top: libraryScrollY.current })
+  }, [activeViewId])
+
   function openSop(sopId) {
+    libraryScrollY.current = window.scrollY
     setSelectedSopId(sopId)
     window.scrollTo({ top: 0 })
   }
 
   function returnToLibrary() {
+    restoreLibraryScroll.current = true
     setSelectedSopId(null)
-    window.scrollTo({ top: 0 })
   }
 
   function toggleStep(sopId, stepId) {
