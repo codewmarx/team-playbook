@@ -46,6 +46,17 @@
   body {
     @apply bg-canvas text-ink antialiased;
   }
+
+  /* Hide the native search clear control; our SVG button replaces it. */
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
+
+  input[type="search"]::-webkit-search-decoration {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

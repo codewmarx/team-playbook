@@ -1,122 +1,116 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect, useRef, useState } from 'react'
+import { Header } from './components/Header.jsx'
+import { LibraryView } from './components/LibraryView.jsx'
+import { SopDetailView } from './components/SopDetailView.jsx'
+import { sops } from './data/sops.js'
+import { filterSops } from './utils/searchSops.js'
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [selectedSopId, setSelectedSopId] = useState(null)
+  const [query, setQuery] = useState('')
+  const [category, setCategory] = useState('All')
+  const [completedBySop, setCompletedBySop] = useState({})
+
+  const headingRef = useRef(null)
+  const previousViewId = useRef(null)
+
+  const selectedSop =
+    sops.find((sop) => sop.id === selectedSopId) ?? null
+  const activeViewId = selectedSop ? selectedSop.id : null
+
+  const visibleSops = filterSops(sops, { query, category })
+  const checkedStepIds = selectedSop
+    ? completedBySop[selectedSop.id] ?? []
+    : []
+
+  useEffect(() => {
+    if (previousViewId.current === activeViewId || !headingRef.current) {
+      previousViewId.current = activeViewId
+      return
+    }
+
+    previousViewId.current = activeViewId
+    headingRef.current.focus({ preventScroll: true })
+  }, [activeViewId])
+
+  function openSop(sopId) {
+    setSelectedSopId(sopId)
+    window.scrollTo({ top: 0 })
+  }
+
+  function returnToLibrary() {
+    setSelectedSopId(null)
+    window.scrollTo({ top: 0 })
+  }
+
+  function toggleStep(sopId, stepId) {
+    setCompletedBySop((current) => {
+      const checked = current[sopId] ?? []
+      const next = checked.includes(stepId)
+        ? checked.filter((id) => id !== stepId)
+        : [...checked, stepId]
+
+      return { ...current, [sopId]: next }
+    })
+  }
+
+  function resetSop(sopId) {
+    setCompletedBySop((current) => ({ ...current, [sopId]: [] }))
+  }
+
+  function getProgress(sopId) {
+    return (completedBySop[sopId] ?? []).length
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="flex min-h-screen flex-col bg-canvas">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-surface focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-navy-900 focus:shadow-card focus:outline-2 focus:outline-offset-2 focus:outline-navy-900"
+      >
+        Skip to content
+      </a>
 
-      <div className="ticks"></div>
+      <Header />
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      <main id="main" className="flex-1">
+        {selectedSop ? (
+          <SopDetailView
+            headingRef={headingRef}
+            sop={selectedSop}
+            checkedStepIds={checkedStepIds}
+            onBack={returnToLibrary}
+            onToggleStep={(stepId) => toggleStep(selectedSop.id, stepId)}
+            onReset={() => resetSop(selectedSop.id)}
+          />
+        ) : (
+          <LibraryView
+            headingRef={headingRef}
+            sops={visibleSops}
+            query={query}
+            category={category}
+            totalCount={sops.length}
+            onQueryChange={setQuery}
+            onClearQuery={() => setQuery('')}
+            onCategoryChange={setCategory}
+            onClearFilters={() => {
+              setQuery('')
+              setCategory('All')
+            }}
+            onOpenSop={openSop}
+            getProgress={getProgress}
+          />
+        )}
+      </main>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <footer className="border-t border-line bg-surface">
+        <div className="mx-auto flex w-full max-w-page flex-col gap-1 px-5 py-6 text-xs font-semibold uppercase tracking-label text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
+          <span>Team Playbook</span>
+          <span className="font-normal normal-case tracking-normal">
+            Good work, made a little easier.
+          </span>
+        </div>
+      </footer>
+    </div>
   )
 }
-
-export default App
